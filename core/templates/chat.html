@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1>Chat with {{ other }}</h1>{% for m in thread %}<div class="card"><b>{{ m.sender }}</b> {{ m.created|date:"d M H:i" }}<br>{{ m.text|linebreaksbr }}</div>{% empty %}<p>Send the first message.</p>{% endfor %}
+<form method="post">{% csrf_token %}<textarea name="text" required aria-label="Message"></textarea><button>Send message</button></form>{% endblock %}

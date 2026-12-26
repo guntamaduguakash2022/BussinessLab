@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ c }}{% endblock %}{% block body %}<h1>{{ c }}</h1><span class="badge">{{ c.badge }}</span>
+<p>{{ c.headline }} {% if c.rating %}Rated {{ c.rating|floatformat:1 }} of 5{% endif %}</p>
+<div class="card"><p>{{ c.bio|linebreaksbr }}</p><p>Skills: {{ c.skills }}<br>Programming languages: {{ c.programming_languages }}<br>Speaks: {{ c.spoken_languages }}<br>Location: {{ c.city }}, {{ c.country }}<br>Timezone: {{ c.timezone }}<br>Hours: {{ c.working_hours }}<br>Rate: ${{ c.hourly_rate }} per hour<br>Completed projects: {{ c.completed_projects }}</p>
+<p>{% if c.github %}<a href="{{ c.github }}">GitHub</a>{% endif %} {% if c.linkedin %}<a href="{{ c.linkedin }}">LinkedIn</a>{% endif %}</p></div>
+<h2>Portfolio</h2><p>{{ c.portfolio|default:"No portfolio added yet."|linebreaksbr }}</p>
+{% if chat %}<p><a href="/chat/{{ c.pk }}/">Send a direct message</a></p>{% endif %}
+<h2>Book a consultation</h2>{% for s in slots %}<form method="post" action="/book/{{ s.pk }}/">{% csrf_token %}<button>{{ s.start|date:"D d M, H:i" }}, {{ s.minutes }} min, ${% if s.minutes == 30 %}{{ c.fee_30 }}{% else %}{{ c.fee_60 }}{% endif %}</button></form>{% empty %}<p>No open slots.</p>{% endfor %}
+<h2>Client reviews</h2>{% for v in reviews %}<div class="card">{{ v.rating }} of 5. {{ v.text }}</div>{% empty %}<p>No reviews yet.</p>{% endfor %}{% endblock %}

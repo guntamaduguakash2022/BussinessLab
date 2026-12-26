@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Find technical consultants{% endblock %} | TechConsult Directory</title>
+<meta name="description" content="Find fractional CTOs, technical consultants and senior developers by skill, budget, language and location.">
+<style>
+:root{--ink:#17252f;--bg:#f6f8f8;--card:#fff;--line:#cfd9d9;--brand:#0b5d63;--mark:#f2c14e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+header,footer{background:var(--brand);color:#fff;padding:14px 5vw}header a,footer a{color:#fff;margin-right:16px;display:inline-block}
+main{max-width:1000px;margin:auto;padding:24px 16px}a{color:var(--brand)}h1{font-size:2rem;line-height:1.2}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);padding:14px;margin-bottom:12px;overflow-wrap:anywhere}
+.badge{background:var(--mark);padding:2px 8px;font-size:.85rem}
+input,select,textarea{font:inherit;padding:8px;border:1px solid var(--line);max-width:100%}form p>input,textarea{width:100%}
+button{font:inherit;background:var(--brand);color:#fff;border:0;padding:8px 14px;margin:3px 0;cursor:pointer}
+:focus-visible{outline:3px solid var(--mark)}form.inline{display:inline}.note{border-left:4px solid var(--mark);padding:8px 12px;background:var(--card)}
+</style></head><body>
+<header><nav aria-label="Main"><a href="/"><b>TechConsult Directory</b></a><a href="/consultants/">Consultants</a><a href="/projects/">Projects</a><a href="/match/">Get matched</a><a href="/assistant/">Assistant</a><a href="/plans/">Plans</a><a href="/articles/">Case studies</a>
+{% if user.is_authenticated %}<a href="/dashboard/">Dashboard</a><form class="inline" method="post" action="/accounts/logout/">{% csrf_token %}<button>Sign out</button></form>{% else %}<a href="/accounts/login/">Sign in</a><a href="/signup/">Register</a>{% endif %}</nav></header>
+<main>{% for m in messages %}<p class="note" role="status">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}
+{% for b in banners %}<p class="note">Advertisement: <a href="{{ b.url }}" rel="sponsored">{{ b.text }}</a></p>{% endfor %}</main>
+<footer><a href="/contact/">Contact us</a><a href="/consultants/">Find a consultant</a><a href="/signup/">Join as a consultant</a></footer></body></html>

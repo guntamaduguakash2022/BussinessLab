@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Consultants{% endblock %}{% block body %}<h1>Consultants</h1>
+<form class="card"><input name="q" value="{{ g.q }}" placeholder="Skill or name" aria-label="Skill or name"> <input name="language" value="{{ g.language }}" placeholder="Spoken language" aria-label="Spoken language"> <input name="location" value="{{ g.location }}" placeholder="Location" aria-label="Location">
+<select name="budget" aria-label="Budget">{% for k,v in budgets %}<option value="{{ k }}" {% if g.budget == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<select name="plan" aria-label="Membership"><option value="">Any membership</option>{% for k,v in plans %}<option value="{{ k }}" {% if g.plan == k %}selected{% endif %}>{{ v.0 }}</option>{% endfor %}</select>
+<select name="category" aria-label="Category"><option value="">Any category</option>{% for c in cats %}<option value="{{ c.pk }}" {% if g.category == c.pk|stringformat:"d" %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+<label><input type="checkbox" name="available" value="1" {% if g.available %}checked{% endif %}> Available now</label> <button>Apply filters</button></form>
+<p>{{ people|length }} found</p><div class="row">{% for c in people %}{% include "card.html" %}{% empty %}<p>No match. Remove a filter or <a href="/match/">get matched</a>.</p>{% endfor %}</div>{% endblock %}

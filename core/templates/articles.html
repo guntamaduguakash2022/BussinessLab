@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}Case studies{% endblock %}{% block body %}<h1>Case studies and articles</h1>{% for a in articles %}<article class="card"><h2>{{ a.title }}</h2>{{ a.body|linebreaks }}</article>{% empty %}<p>Nothing published yet. Add entries in the admin.</p>{% endfor %}{% endblock %}

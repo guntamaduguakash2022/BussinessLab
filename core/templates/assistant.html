@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>Consultant assistant</h1><p>Describe your project. Answers come from an AI model.</p>{% for m in history %}<div class="card"><b>{% if m.role == "user" %}You{% else %}Assistant{% endif %}</b><br>{{ m.content|linebreaksbr }}</div>{% endfor %}
+{% if p and pc %}<form method="post" class="note">{% csrf_token %}Send this to {{ pc }}? “{{ p.summary }}” <button name="confirm" value="1">Yes, send it</button></form>{% endif %}
+<form method="post">{% csrf_token %}<textarea name="text" required aria-label="Your message"></textarea><button>Send message</button></form>{% endblock %}

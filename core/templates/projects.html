@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Projects{% endblock %}{% block body %}<h1>Client projects</h1><p><a href="/projects/new/">Post a project</a></p>
+{% for p in projects %}<div class="card">{% if p.featured %}<span class="badge">Featured</span>{% endif %}<h3>{{ p.title }}</h3><p>{{ p.description }}</p><p>Budget: {{ p.budget }}</p>{% if me.is_consultant %}<form method="post" action="/projects/{{ p.pk }}/interest/">{% csrf_token %}<button>Add to my leads</button></form>{% endif %}</div>{% empty %}<p>No open projects.</p>{% endfor %}{% endblock %}

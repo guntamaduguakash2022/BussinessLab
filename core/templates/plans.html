@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Plans{% endblock %}{% block body %}<h1>Membership plans</h1>
+{% for title, role, rows in sets %}<h2>{{ title }}</h2><div class="row">{% for p in rows %}<div class="card"><span class="badge">{{ p.name }}</span><p>{% if p.m %}${{ p.m }} a month or ${{ p.y }} a year{% else %}Free{% endif %}</p>
+{% if p.m and me.role == role %}<form method="post" action="/buy/{{ p.slug }}/monthly/">{% csrf_token %}<button>Pay monthly</button></form><form method="post" action="/buy/{{ p.slug }}/yearly/">{% csrf_token %}<button>Pay yearly</button></form>{% endif %}</div>{% endfor %}</div>{% endfor %}
+<h2>What each plan includes</h2><p>Consultants: tiers need 0, 1–5, 6–25 and 26+ completed projects. Leads cost $25 (Standard), $5 (Verified and Premium) or nothing (Exclusive). Direct chat is for Premium and Exclusive. Homepage featuring is $50 a month, included in Exclusive.</p>
+<p>Clients: Free posts 1 project at a time for $10 per 30 days, without direct chat. Verified posts 3 free, with chat and a company badge. Business posts 10, all featured. Enterprise posts without limit, matches 5 consultants and gets priority support.</p>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Find a technical consultant for your project</h1><p>Hire by the hour: fractional CTOs, consultants, senior developers and freelancers.</p>
+<form action="/consultants/"><input name="q" placeholder="Skill, e.g. Django" aria-label="Skill"> <input name="location" placeholder="City or country" aria-label="Location"> <button>Search consultants</button></form>
+<h2>Browse by category</h2><p>{% for c in cats %}<a class="card" style="display:inline-block;margin-right:8px" href="/consultants/?category={{ c.pk }}">{{ c.name }}</a>{% endfor %}</p>
+<h2>New consultants</h2><div class="row">{% for c in new %}{% include "card.html" %}{% empty %}<p>No new consultants this month.</p>{% endfor %}</div>
+<h2>Featured consultants</h2><div class="row">{% for c in featured %}{% include "card.html" %}{% empty %}<p>No featured consultants yet.</p>{% endfor %}</div>
+{% endblock %}
